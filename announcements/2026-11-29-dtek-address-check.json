@@ -2,11 +2,10 @@
   "schemaVersion": 1,
   "id": "2026-11-29-dtek-address-check",
   "publishedAt": "2026-11-29T00:00:00+02:00",
+  "expiresAt": "",
   "priority": 100,
   "audience": {
-    "operatorIds": [
-      301
-    ],
+    "operatorIds": [301],
     "minVersionCode": 61
   },
   "content": {
