@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Світло вдома · Передперегляд оголошень</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#202b37;background:#f3f5f6;color-scheme:light}
+body{margin:0} button,input,select,textarea{font:inherit} button,select,.file{border:1px solid #cbd3d9;background:white;color:#26333f;border-radius:10px;padding:10px 13px}button,.file,select{cursor:pointer}button:hover,.file:hover{background:#edf4ef}button:disabled{opacity:.45;cursor:default} :focus-visible{outline:3px solid #328b63;outline-offset:3px}
+header{padding:26px 32px 21px;background:#fff;border-bottom:1px solid #dce2e5;display:flex;justify-content:space-between;gap:20px;align-items:center}header h1{font-size:21px;margin:0 0 5px}header p{margin:0;color:#697580;font-size:13px}.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid #d6dfd9;border-radius:30px;padding:8px 12px;color:#47745b;white-space:nowrap}
+main{padding:24px 32px;max-width:1580px;margin:auto}.toolbar{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.control{display:grid;gap:7px;font-size:12px;color:#5b6873}.control select{min-width:135px;font-size:14px}.control.wide{flex:1;min-width:220px}.file{display:inline-block;font-size:14px}input[type=file]{max-width:100%;font-size:13px}.file input{position:absolute;opacity:0;width:1px;height:1px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.status{font-size:13px;margin:15px 0;color:#53616d;overflow-wrap:anywhere}.notices{margin:0 0 16px;padding:12px 16px;border-radius:10px;background:#fff4d8;color:#695012;font-size:13px;line-height:1.5}.notices p{margin:3px 0}.error{background:#ffeded;color:#9a2828}.layout{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(360px,1.1fr);gap:24px;align-items:start}.panel{border:1px solid #dce2e5;border-radius:16px;overflow:hidden;background:#fff}.panel-head{padding:15px 18px;border-bottom:1px solid #e5e9ec;display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-head h2{margin:0;font-size:14px}.panel-head small{color:#78838b;font-size:12px}.editor{width:100%;min-height:560px;resize:vertical;display:block;border:0;padding:20px;background:#fcfdfd;color:#273c4b;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}.panel-foot{padding:13px 18px;border-top:1px solid #e5e9ec;display:flex;gap:8px;flex-wrap:wrap}.panel-foot button{font-size:12px}.stage-wrap{overflow:auto;padding:24px 10px;background:#e8edef;border-radius:16px;border:1px solid #dce2e5}.screen{--bg:#f2f5f3;--surface:#fff;--text:#202b28;--muted:#5d6b64;--accent:#236343;--pill:#e9f2df;--pill-text:#446322;--block:#f0f5ee;--border:#dce5dc;--font-scale:1;width:390px;height:740px;max-height:none;margin:auto;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;font-size:calc(16px * var(--font-scale))}.screen[data-theme=dark]{color-scheme:dark;--bg:#121915;--surface:#202a24;--text:#edf2ed;--muted:#b5c2b8;--accent:#abd5a0;--pill:#38482c;--pill-text:#d8ecb2;--block:#2b372c;--border:#3b4a3e}.screen[data-theme=sand]{--bg:#eee9dd;--surface:#fffbf2;--text:#383329;--muted:#756a58;--accent:#6d6437;--pill:#eee3bc;--pill-text:#6d5723;--block:#f4eddb;--border:#e0d6bf}.app-bar{padding:24px 22px 18px;font-weight:650;font-size:1em;letter-spacing:-.02em}.overlay{flex:1;min-height:0;background:#0005;display:flex;align-items:center;justify-content:center;padding:20px 16px}.modal{width:100%;max-width:460px;max-height:100%;min-height:0;border:1px solid var(--border);background:var(--surface);border-radius:24px;box-shadow:0 12px 44px #0002;display:flex;flex-direction:column;overflow:hidden}.modal-scroll{overflow-y:auto;padding:24px 22px 8px;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;overflow-wrap:anywhere}.modal-scroll>*{margin:0}.modal-scroll>:not([hidden])~:not([hidden]){margin-top:16px}.badge{display:table;padding:7px 10px;border-radius:9px;background:var(--pill);color:var(--pill-text);font-size:.65em;font-weight:750;line-height:1.5;letter-spacing:.045em;max-width:100%;white-space:pre-wrap}.modal h2{font-size:1.45em;line-height:1.2;letter-spacing:-.025em;font-weight:700}.body{font-size:.92em;line-height:1.55;color:var(--muted);white-space:pre-wrap}.emphasis{font-size:.95em;line-height:1.45;font-weight:650;white-space:pre-wrap}.instruction{padding:16px;border-radius:14px;background:var(--block)}.instruction h3{font-size:.88em;line-height:1.4;margin:0 0 8px;font-weight:700;white-space:pre-wrap}.instruction p{font-size:.85em;line-height:1.55;color:var(--muted);margin:0;white-space:pre-wrap}.actions{display:flex;flex-direction:column;flex-shrink:0;gap:8px;padding:16px 22px 20px}.actions button{font-size:.85em;line-height:1.3;font-weight:650;border-radius:12px;padding:13px 12px;white-space:normal;overflow-wrap:anywhere}.actions .primary{border:0;background:var(--accent);color:var(--surface)}.actions .dismiss{border:1px solid var(--border);background:transparent;color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted);font-size:.85em;line-height:1.6}.caption{font-size:12px;color:#6e7b85;margin:12px 2px;line-height:1.6}.preview-tools{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}.preview-tools p{font-size:12px;color:#6e7b85;margin:0}.preview-tools button{font-size:12px}.simulation{margin:12px 0;font-size:13px;color:#365d46}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:850px){header{padding:20px;align-items:start}.tag{display:none}main{padding:20px}.layout{grid-template-columns:1fr}.preview-column{grid-row:1}.editor{min-height:340px}.toolbar{gap:10px}.control.wide{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><div><h1>Світло вдома <span aria-hidden="true">·</span> Оголошення</h1><p>Підготовка та передперегляд одного JSON для застосунку й вебсторінки</p></div><span class="tag">Локальна підготовка</span></header>
+<main>
+<div class="toolbar">
+<label class="control wide">Оголошення з індексу<select id="messages"><option value="">Завантаження індексу…</option></select></label>
+<button id="reload" type="button">Оновити список</button>
+<label class="file">Відкрити JSON<input id="local" type="file" accept=".json,application/json"></label>
+<label class="control">Тема<select id="theme"><option value="light">Світла</option><option value="dark">Темна</option><option value="sand">Пісочна</option></select></label>
+<label class="control">Ширина<select id="width"><option value="320">320 px</option><option value="360">360 px</option><option value="390" selected>390 px</option><option value="430">430 px</option><option value="600">600 px</option></select></label>
+<label class="control">Масштаб шрифту<select id="scale"><option value="1">100%</option><option value="1.15">115%</option><option value="1.3">130%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+</div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<div id="errors" class="notices error" role="alert" hidden></div>
+<div id="warnings" class="notices" role="status" hidden></div>
+<div class="layout">
+<section class="panel" aria-label="Редактор JSON"><div class="panel-head"><h2>JSON оголошення</h2><small id="editor-state">Очікування файлу</small></div><label class="sr-only" for="editor">Вміст JSON</label><textarea id="editor" class="editor" spellcheck="false" placeholder="Відкрийте JSON-файл або вставте його вміст сюди."></textarea><div class="panel-foot"><button type="button" id="format" disabled>Форматувати</button><button type="button" id="download" disabled>Завантажити JSON</button></div></section>
+<section class="preview-column" aria-label="Візуальний передперегляд"><div class="preview-tools"><p id="dimensions">390 px · 100%</p><button id="reopen" type="button" disabled>Показати знову</button></div><div class="stage-wrap"><div class="screen" id="screen" data-theme="light"><div class="app-bar">Світло вдома</div><div class="overlay"><div class="empty" id="empty">Відкрийте оголошення для передперегляду.</div><section id="modal" class="modal" role="dialog" aria-modal="false" aria-labelledby="message-title" aria-describedby="message-body" hidden><div id="modal-scroll" class="modal-scroll"><span id="badge" class="badge" hidden></span><h2 id="message-title"></h2><p id="message-body" class="body"></p><p id="emphasis" class="emphasis" hidden></p><section id="instruction" class="instruction" hidden><h3 id="instruction-title"></h3><p id="instruction-body"></p></section></div><div class="actions"><button id="action" class="primary" type="button" hidden></button><button id="dismiss" class="dismiss" type="button"></button></div></section></div></div></div><p id="simulation" class="simulation" role="status"></p><p class="caption">Передперегляд ігнорує аудиторію та історію показів. Кнопки лише імітують дії. Три теми приблизні: точний вигляд потрібно звірити з Android-застосунком. Сторінка нічого не публікує.</p></section>
+</div>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const FILE = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.json$/;
+const ID = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const MAX_BYTES = 256 * 1024;
+const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+const nonempty = x => typeof x === 'string' && x.trim().length > 0;
+function validDate(value) {
+ if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return false;
+ const [date,time] = value.split('T');
+ const [year,month,day] = date.split('-').map(Number);
+ const [hour,minute,second] = time.slice(0,8).split(':').map(Number);
+ const offset = value.match(/[+-](\d{2}):(\d{2})$/);
+ return month >= 1 && month <= 12 && day >= 1 && day <= new Date(Date.UTC(year,month,0)).getUTCDate() && hour < 24 && minute < 60 && second < 60 && (!offset || (+offset[1] <= 23 && +offset[2] < 60)) && Number.isFinite(Date.parse(value));
+}
+function validateMessage(m, filename) {
+ const errors = [];
+ if (!object(m)) return ['Кореневе значення має бути об’єктом JSON.'];
+ if (m.schemaVersion !== 1) errors.push('schemaVersion: підтримується лише число 1.');
+ if (!nonempty(m.id) || !ID.test(m.id)) errors.push('id: очікується YYYY-MM-DD-short-name латиницею.');
+ if (filename && FILE.test(filename) && m.id !== filename.slice(0,-5)) errors.push('id не збігається з іменем файлу.');
+ if (!validDate(m.publishedAt)) errors.push('publishedAt: потрібна коректна дата ISO 8601 із часовим поясом.');
+ if (m.expiresAt !== undefined && !validDate(m.expiresAt)) errors.push('expiresAt: потрібна коректна дата ISO 8601 із часовим поясом.');
+ if (validDate(m.publishedAt) && validDate(m.expiresAt) && Date.parse(m.expiresAt) <= Date.parse(m.publishedAt)) errors.push('expiresAt має бути пізніше за publishedAt.');
+ if (m.priority !== undefined && !Number.isSafeInteger(m.priority)) errors.push('priority: потрібне ціле число.');
+ if (m.audience !== undefined) {
+  if (!object(m.audience)) errors.push('audience: потрібен об’єкт.');
+  else {
+   if (m.audience.operatorIds !== undefined && (!Array.isArray(m.audience.operatorIds) || !m.audience.operatorIds.length || !m.audience.operatorIds.every(x => Number.isSafeInteger(x) && x > 0))) errors.push('audience.operatorIds: потрібен непорожній масив додатних цілих чисел.');
+   if (m.audience.minVersionCode !== undefined && (!Number.isSafeInteger(m.audience.minVersionCode) || m.audience.minVersionCode < 1)) errors.push('audience.minVersionCode: потрібне додатне ціле число.');
+  }
+ }
+ if (!object(m.content)) errors.push('content: потрібен об’єкт із title та body.');
+ else {
+  for (const k of ['title','body']) if (!nonempty(m.content[k])) errors.push(`content.${k}: обов’язковий непорожній текст.`);
+  for (const k of ['badge','emphasis']) if (m.content[k] !== undefined && !nonempty(m.content[k])) errors.push(`content.${k}: передайте непорожній текст або приберіть поле.`);
+  if (m.content.instruction !== undefined) {
+   if (!object(m.content.instruction)) errors.push('content.instruction: потрібен об’єкт.');
+   else for (const k of ['title','body']) if (!nonempty(m.content.instruction[k])) errors.push(`content.instruction.${k}: обов’язковий непорожній текст.`);
+  }
+ }
+ if (m.action !== undefined) {
+  if (!object(m.action)) errors.push('action: потрібен об’єкт.');
+  else {
+   if (m.action.type !== 'open_objects') errors.push('action.type: дозволено лише open_objects.');
+   if (!nonempty(m.action.label)) errors.push('action.label: потрібен непорожній текст.');
+  }
+ }
+ if (m.dismissLabel !== undefined && !nonempty(m.dismissLabel)) errors.push('dismissLabel: передайте непорожній текст або приберіть поле.');
+ return errors;
+}
+function validateIndex(index) {
+ if (!object(index) || index.schemaVersion !== 1 || !Array.isArray(index.announcements)) throw new Error('Некоректний index.json: потрібні schemaVersion: 1 та announcements: [].');
+ const ids = new Set();
+ for (const row of index.announcements) {
+  if (!object(row) || typeof row.file !== 'string' || !FILE.test(row.file) || row.id !== row.file.slice(0,-5) || typeof row.enabled !== 'boolean' || ids.has(row.id)) throw new Error('Некоректний запис індексу: перевірте id, file, enabled та унікальність ID.');
+  ids.add(row.id);
+ }
+ return index.announcements;
+}
+let entries = [], currentEntry = null, currentFilename = '', currentMessage = null, lastValid = null, revision = 0, loadSerial = 0;
+function notices(id, messages) {
+ const el = $(id); el.replaceChildren(); el.hidden = !messages.length;
+ for (const text of messages) { const p = document.createElement('p'); p.textContent = text; el.append(p); }
+}
+function optional(id, value) { $(id).hidden = value === undefined; $(id).textContent = value ?? ''; }
+function showModal() { if (!lastValid) return; $('modal').hidden = false; $('empty').hidden = true; $('simulation').textContent = ''; }
+function render(m) {
+ optional('badge',m.content.badge); $('message-title').textContent = m.content.title; $('message-body').textContent = m.content.body;
+ optional('emphasis',m.content.emphasis); $('instruction').hidden = !m.content.instruction;
+ $('instruction-title').textContent = m.content.instruction?.title ?? ''; $('instruction-body').textContent = m.content.instruction?.body ?? '';
+ optional('action',m.action?.label); $('dismiss').textContent = m.dismissLabel ?? 'Зрозуміло';
+ lastValid = m; showModal(); $('reopen').disabled = false;
+}
+function updateWarnings() {
+ if (!currentMessage) { notices('warnings',[]); return; }
+ const m = currentMessage, warnings = [], now = Date.now();
+ if (currentEntry?.enabled === false) warnings.push('В індексі enabled: false. Автоматичний показ вимкнено; передперегляд доступний.');
+ if (!currentEntry) warnings.push('Локальний або відредагований JSON: стан enabled в опублікованому індексі не перевіряється.');
+ if (m.expiresAt && Date.parse(m.expiresAt) <= now) warnings.push('Термін дії оголошення минув. Воно показане лише для передперегляду.');
+ if (Date.parse(m.publishedAt) > now) warnings.push('Дата публікації ще не настала. Це не блокує передперегляд.');
+ if (m.audience) warnings.push('Обмеження аудиторії збережені в JSON, але не застосовуються в передперегляді.');
+ notices('warnings',warnings);
+}
+function parseEditor() {
+ const raw = $('editor').value;
+ try {
+  if (new Blob([raw]).size > MAX_BYTES) throw new Error('Файл завеликий: максимум 256 КіБ.');
+  const m = JSON.parse(raw); const errors = validateMessage(m,currentFilename);
+  if (errors.length) { invalid(errors); return; }
+  currentMessage = m; notices('errors',[]); $('editor-state').textContent = 'JSON коректний';
+  $('download').disabled = false; $('format').disabled = false; render(m); updateWarnings();
+ } catch (e) { invalid([`JSON: ${e.message}`]); }
+}
+function invalid(errors) {
+ currentMessage = null; notices('errors',errors.concat(lastValid ? ['У макеті залишився останній коректний варіант; завантаження вимкнено.'] : []));
+ notices('warnings',[]); $('editor-state').textContent = 'Потрібні виправлення'; $('download').disabled = true; $('format').disabled = true;
+}
+async function fetchJSON(path) {
+ const controller = new AbortController(); const timer = setTimeout(() => controller.abort(),10000);
+ try {
+  const response = await fetch(path,{cache:'no-store',signal:controller.signal});
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  if (Number(response.headers.get('content-length')) > MAX_BYTES) throw new Error('Файл завеликий.');
+  const raw = await response.text();
+  if (new Blob([raw]).size > MAX_BYTES) throw new Error('Файл завеликий.');
+  return JSON.parse(raw);
+ } finally { clearTimeout(timer); }
+}
+async function loadMessage(filename) {
+ if (!FILE.test(filename)) { $('status').textContent = 'Неприпустиме ім’я файлу: використайте YYYY-MM-DD-short-name.json.'; return; }
+ const ticket = ++loadSerial, atRevision = revision;
+ $('status').textContent = `Завантаження ${filename}…`;
+ try {
+  const m = await fetchJSON(new URL('../announcements/' + filename,location.href));
+  if (ticket !== loadSerial || revision !== atRevision) return;
+  currentFilename = filename; currentEntry = entries.find(row => row.file === filename) ?? null;
+  $('editor').value = JSON.stringify(m,null,2); lastValid = null; $('modal').hidden = true; $('empty').hidden = false; $('reopen').disabled = true;
+  parseEditor(); $('modal-scroll').scrollTop = 0;
+  $('status').textContent = `Джерело: announcements/${filename}`;
+  const params = new URLSearchParams(location.search); params.set('message',filename);
+  try { history.replaceState(null,'','?' + params.toString()); } catch (_) { /* file:// may restrict history */ }
+ } catch (e) { if (ticket === loadSerial && revision === atRevision) $('status').textContent = `Не вдалося відкрити ${filename}: ${e.message}. Можна вибрати локальний JSON.`; }
+}
+async function loadIndex(initial = false) {
+ if (location.protocol === 'file:') {
+  $('messages').replaceChildren(new Option('Для списку потрібен HTTP / GitHub Pages',''));
+  $('status').textContent = 'Сторінку відкрито з диска. Виберіть локальний JSON кнопкою «Відкрити JSON» або вставте його в редактор.'; return;
+ }
+ const atRevision = revision;
+ try {
+  const index = await fetchJSON(new URL('../announcements/index.json',location.href)); entries = validateIndex(index);
+  $('messages').replaceChildren(new Option('Оберіть оголошення',''));
+  for (const row of entries) $('messages').add(new Option(row.file + (row.enabled ? '' : ' · вимкнено'),row.file));
+  if (currentEntry) currentEntry = entries.find(x => x.file === currentFilename) ?? null;
+  updateWarnings();
+  if (initial && revision === atRevision) {
+   const requested = new URLSearchParams(location.search).get('message');
+   const file = requested ?? entries[0]?.file;
+   if (file) { $('messages').value = file; await loadMessage(file); }
+   else $('status').textContent = 'Індекс порожній. Відкрийте локальний JSON.';
+  } else $('status').textContent = 'Список оновлено. Вміст редактора збережено.';
+ } catch (e) {
+  $('messages').replaceChildren(new Option('Індекс недоступний','')); $('status').textContent = `Не вдалося завантажити індекс: ${e.message}. Локальний файл і редактор доступні.`;
+  const requested = new URLSearchParams(location.search).get('message');
+  if (initial && requested && revision === atRevision) await loadMessage(requested);
+ }
+}
+$('editor').addEventListener('input',() => { revision++; loadSerial++; currentEntry = null; parseEditor(); });
+$('local').addEventListener('change',async event => {
+ const file = event.target.files[0]; if (!file) return;
+ const ticket = ++loadSerial; const atRevision = ++revision;
+ try {
+  if (file.size > MAX_BYTES) throw new Error('Файл завеликий: максимум 256 КіБ.');
+  const raw = await file.text(); if (ticket !== loadSerial || revision !== atRevision) return;
+  currentFilename = file.name; currentEntry = null; lastValid = null; $('modal').hidden = true; $('empty').hidden = false; $('reopen').disabled = true;
+  $('editor').value = raw; $('messages').value = ''; $('status').textContent = `Локальний файл: ${file.name}. Зміни залишаються лише на цій сторінці.`;
+  parseEditor(); $('modal-scroll').scrollTop = 0;
+ } catch (e) { if (ticket === loadSerial) $('status').textContent = e.message; }
+ event.target.value = '';
+});
+$('messages').addEventListener('change',event => { if (event.target.value) { revision++; loadMessage(event.target.value); } });
+$('reload').addEventListener('click',() => loadIndex());
+function updateDisplay() {
+ $('screen').dataset.theme = $('theme').value; $('screen').style.width = $('width').value + 'px';
+ $('screen').style.setProperty('--font-scale',$('scale').value); $('dimensions').textContent = `${$('width').value} px · ${Math.round(Number($('scale').value)*100)}%`;
+}
+for (const id of ['theme','width','scale']) $(id).addEventListener('change',updateDisplay);
+$('format').addEventListener('click',() => { if (currentMessage) $('editor').value = JSON.stringify(currentMessage,null,2); });
+$('download').addEventListener('click',() => {
+ if (!currentMessage) return;
+ const url = URL.createObjectURL(new Blob([JSON.stringify(currentMessage,null,2)+'\n'],{type:'application/json;charset=utf-8'}));
+ const a = document.createElement('a'); a.href = url; a.download = currentMessage.id + '.json'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+function dismissPreview(text) { $('modal').hidden = true; $('empty').hidden = false; $('empty').textContent = 'Вікно закрито. Натисніть «Показати знову», щоб повернутися до макета.'; $('simulation').textContent = text; }
+$('dismiss').addEventListener('click',() => dismissPreview('Імітація закриття. Історія показів не записується.'));
+$('action').addEventListener('click',() => dismissPreview('Імітація open_objects: у застосунку відкриється екран «Мої об’єкти».'));
+$('reopen').addEventListener('click',showModal);
+$('modal').addEventListener('keydown',event => { if (event.key === 'Escape') { dismissPreview('Імітація закриття.'); $('reopen').focus(); } });
+setInterval(updateWarnings,60000);
+updateDisplay(); loadIndex(true);
+</script>
+</body>
+</html>
