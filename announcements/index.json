@@ -4,7 +4,7 @@
     {
       "id": "2026-11-29-dtek-address-check",
       "file": "2026-11-29-dtek-address-check.json",
-      "enabled": false
+      "enabled": true
     }
   ]
 }
